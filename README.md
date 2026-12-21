@@ -75,6 +75,13 @@ A dropped `Ai` closes a llama model. `close()` is still there when you want the 
 
 `mind.system` is the system prompt. `mind.tokens` caps llama.cpp replies.
 
+## Native library
+
+```
+make          # install llama.cpp C libraries if they are missing
+make check
+```
+
 ## Files
 
 ```

@@ -4,3 +4,4 @@ dep json 0.0.1 https://github.com/uranest/json 64f035e
 dep http 0.0.1 https://github.com/uranest/http 0b36540
 dep llama 0.0.1 https://github.com/uranest/llama a56b45d
 dep test 0.0.1 https://github.com/uranest/test 54b323d
+dep ai 0.0.1 https://github.com/uranest/ai 170d730
