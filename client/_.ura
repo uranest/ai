@@ -1,0 +1,38 @@
+struct Ai:
+    kind String
+    host String
+    port i32
+    model String
+    path String
+    system String
+    tokens i32
+    mind Llama
+
+    use "./open"
+    use "./prompt"
+    use "./ollama"
+    use "./llama"
+    use "./chat"
+
+    fn ready() bool:
+        if self.kind == "llama":
+            return self.mind.ready()
+        return self.kind == "ollama"
+
+    fn close() Status:
+        if self.kind == "llama":
+            return self.mind.close()
+        return Status::ok()
+
+operator = (left &Ai, right &Ai):
+    left.kind = right.kind
+    left.host = right.host
+    left.port = right.port
+    left.model = right.model
+    left.path = right.path
+    left.system = right.system
+    left.tokens = right.tokens
+    left.mind = right.mind
+
+operator clean(mind &Ai):
+    drop Status = mind.close()

@@ -1,0 +1,14 @@
+fn chat(turns Array<Turn>) Promise<String>:
+    if self.kind == "llama":
+        return self.chatLlama(turns)
+    if self.kind == "ollama":
+        return self.chatOllama(turns)
+    return Promise::fail("ai: unknown backend\n")
+
+fn ask(text String) Promise<String>:
+    turns Array<Turn>
+    turn Turn
+    turn.role = "user"
+    turn.content = text
+    turns.push(turn)
+    return self.chat(turns)

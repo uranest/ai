@@ -1,0 +1,15 @@
+// uranest/ai — chat interface for ura.
+//
+//     use "@/ai"
+//     mind Ai = Ai::ollama("127.0.0.1", 11434, "q:latest")
+//     match mind.ask("hello"):
+//         case ok(text): io::out(text.chars())
+//         case fail(e): io::err(e.chars())
+
+use "@/core"
+use "@/http"
+use "@/json"
+use "@/llama"
+
+use "./turn"
+use "./client"

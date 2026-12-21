@@ -1,0 +1,22 @@
+struct Turn:
+    role String
+    content String
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("role", Json::text(self.role))
+        node.put(
+            "content",
+            Json::text(self.content)
+        )
+        return node
+
+    pub fn fromJson(doc Json) Turn:
+        return {
+            role: doc.field("role").asText(),
+            content: doc.field("content").asText()
+        }
+
+operator = (left &Turn, right &Turn):
+    left.role = right.role
+    left.content = right.content

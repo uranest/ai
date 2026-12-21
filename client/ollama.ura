@@ -1,0 +1,36 @@
+fn chatOllama(turns Array<Turn>) Promise<String>:
+    client Client = Client::tcp(self.host, self.port)
+    list Json = Json::array()
+    if self.system.size > 0:
+        sys Json = Json::object()
+        sys.put("role", Json::text("system"))
+        sys.put("content", Json::text(self.system))
+        list.add(sys)
+    start i32 = 0
+    if turns.size > 12:
+        start = turns.size - 12
+    for i in Range::new(start, turns.size):
+        turn Turn = turns[i]
+        list.add(turn.json())
+    body Json = Json::object()
+    body.put("model", Json::text(self.model))
+    body.put("messages", list)
+    body.put("stream", Json::flag(False))
+    reply Reply = match client.post("/api/chat", body):
+                  case fail(e):
+                      return Promise::fail(e)
+                  case pending():
+                      return Promise::fail("ai: ollama pending\n")
+                  case ok(got):
+                      got
+    doc Json = match reply.json():
+               case fail(e):
+                   return Promise::fail(e)
+               case pending():
+                   return Promise::fail("ai: ollama pending\n")
+               case ok(got):
+                   got
+    text String = doc.field("message").field("content").asText()
+    if text.size == 0:
+        return Promise::fail("ai: ollama empty\n")
+    return Promise::ok(text.trim())

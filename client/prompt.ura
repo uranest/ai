@@ -1,0 +1,21 @@
+fn chatml(turns Array<Turn>) String:
+    prompt String
+    if self.system.size > 0:
+        prompt += "<|im_start|>system\n"
+        prompt += self.system
+        prompt += "<|im_end|>\n"
+    start i32 = 0
+    if turns.size > 12:
+        start = turns.size - 12
+    for i in Range::new(start, turns.size):
+        turn Turn = turns[i]
+        role String = turn.role
+        if role.size == 0:
+            role = "user"
+        prompt += "<|im_start|>"
+        prompt += role
+        prompt += "\n"
+        prompt += turn.content
+        prompt += "<|im_end|>\n"
+    prompt += "<|im_start|>assistant\n"
+    return prompt

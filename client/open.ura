@@ -1,0 +1,23 @@
+pub fn ollama(host String, port i32, model String) Ai:
+    mind Ai
+    mind.kind = "ollama"
+    mind.host = host
+    mind.port = port
+    mind.model = model
+    mind.tokens = 160
+    return mind
+
+pub fn llama(path String) Promise<Ai>:
+    brain Llama = match Llama::open(path):
+                  case fail(e):
+                      return Promise::fail(e)
+                  case pending():
+                      return Promise::fail("ai: llama pending\n")
+                  case ok(got):
+                      got
+    mind Ai
+    mind.kind = "llama"
+    mind.path = path
+    mind.tokens = 160
+    mind.mind = brain
+    return Promise::ok(mind)
