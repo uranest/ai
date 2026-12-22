@@ -1,12 +1,9 @@
-fn chatLlama(turns Array<Turn>) Promise<String>:
+fn chatLlama(turns Array<Ai::Turn>) Promise<String>:
     if not self.mind.ready():
         return Promise::fail("ai: llama closed\n")
     prompt String = self.chatml(turns)
     text String = match self.mind.ask(prompt, self.tokens):
-                  case fail(e):
-                      return Promise::fail(e)
-                  case pending():
-                      return Promise::fail("ai: llama pending\n")
-                  case ok(got):
-                      got
+                  case fail(e):   return Promise::fail(e)
+                  case pending(): return Promise::fail("ai: llama pending\n")
+                  case ok(got):   got
     return Promise::ok(text.trim())

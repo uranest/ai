@@ -3,11 +3,19 @@ use "@/json"
 use "@/ai"
 use "@/test"
 
-turn Turn
+fn skipLlama() i32:
+    test::same("llama-skip", "skip", "skip")
+    return test::finish()
+
+fn stopLlama(why String) i32:
+    test::fail("llama-open", why)
+    return test::finish()
+
+turn Ai::Turn
 turn.role = "user"
 turn.content = "hello"
 doc Json = turn.json()
-got Turn = Turn::fromJson(doc)
+got Ai::Turn = Ai::Turn::fromJson(doc)
 test::same("turn-role", got.role, "user")
 test::same("turn-content", got.content, "hello")
 
@@ -31,14 +39,9 @@ match mind.close():
         test::same("ollama-close", "ok", "ok")
 
 brain Ai = match Ai::llama("/tmp/ura-models/model.gguf"):
-           case fail(_):
-               test::same("llama-skip", "skip", "skip")
-               return test::finish()
-           case pending():
-               test::fail("llama-open", "pending")
-               return test::finish()
-           case ok(got):
-               got
+           case fail(_):   return skipLlama()
+           case pending(): return stopLlama("pending")
+           case ok(got):   got
 
 test::check("llama-ready", brain.ready())
 match brain.ask("Say hello in one short sentence."):

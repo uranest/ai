@@ -17,6 +17,3 @@ struct Turn:
             content: doc.field("content").asText()
         }
 
-operator = (left &Turn, right &Turn):
-    left.role = right.role
-    left.content = right.content

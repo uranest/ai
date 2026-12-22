@@ -9,12 +9,9 @@ pub fn ollama(host String, port i32, model String) Ai:
 
 pub fn llama(path String) Promise<Ai>:
     brain Llama = match Llama::open(path):
-                  case fail(e):
-                      return Promise::fail(e)
-                  case pending():
-                      return Promise::fail("ai: llama pending\n")
-                  case ok(got):
-                      got
+                  case fail(e):   return Promise::fail(e)
+                  case pending(): return Promise::fail("ai: llama pending\n")
+                  case ok(got):   got
     mind Ai
     mind.kind = "llama"
     mind.path = path

@@ -11,5 +11,11 @@ use "@/http"
 use "@/json"
 use "@/llama"
 
-use "./turn"
+mod Ai:
+    use "./turn"
+
 use "./client"
+
+operator = (left &Ai::Turn, right &Ai::Turn):
+    left.role = right.role
+    left.content = right.content
