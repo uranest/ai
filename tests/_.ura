@@ -4,11 +4,7 @@ use "@/ai"
 use "@/test"
 
 fn skipLlama() i32:
-    test::same("llama-skip", "skip", "skip")
-    return test::finish()
-
-fn stopLlama(why String) i32:
-    test::fail("llama-open", why)
+    test::skip("llama", "no model at /tmp/ura-models/model.gguf")
     return test::finish()
 
 turn Ai::Turn
@@ -30,17 +26,11 @@ match mind.ask("Say hello in one short sentence."):
     case ok(text):
         test::check("ollama-ask", text.size > 0)
 
-match mind.close():
-    case fail(e):
-        test::fail("ollama-close", e.trim())
-    case pending():
-        test::fail("ollama-close", "pending")
-    case ok():
-        test::same("ollama-close", "ok", "ok")
+test::status("ollama-close", mind.close())
 
 brain Ai = match Ai::llama("/tmp/ura-models/model.gguf"):
            case fail(_):   return skipLlama()
-           case pending(): return stopLlama("pending")
+           case pending(): return test::bail("llama-open", "pending")
            case ok(got):   got
 
 test::check("llama-ready", brain.ready())
@@ -52,12 +42,6 @@ match brain.ask("Say hello in one short sentence."):
     case ok(text):
         test::check("llama-ask", text.size > 0)
 
-match brain.close():
-    case fail(e):
-        test::fail("llama-close", e.trim())
-    case pending():
-        test::fail("llama-close", "pending")
-    case ok():
-        test::same("llama-close", "ok", "ok")
+test::status("llama-close", brain.close())
 
 return test::finish()
