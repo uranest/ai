@@ -23,15 +23,14 @@ use "@/core"
 use "@/ai"
 
 fn main() i32:
-    mind Ai = Ai::ollama("127.0.0.1", 11434, "q:latest")
+    mind Ai = Ai::new(Ai::Backend::OLLAMA)
+    match mind.open("127.0.0.1", 11434, "q:latest"):
+        case fail(why): io::fatal(why)
+        case ok():
     mind.system = "Answer in one short sentence."
 
     match mind.ask("Say hello."):
-        case fail(why):
-            io::err(why.chars())
-            return 1
-        case pending():
-            return 1
+        case fail(why): io::fatal(why)
         case ok(text):
             io::out(text.chars())
             io::out("\n")
@@ -39,14 +38,11 @@ fn main() i32:
 ```
 
 ```ura
-brain Ai = match Ai::llama("model.gguf"):
-           case fail(why):
-               io::err(why.chars())
-               return 1
-           case pending():
-               return 1
-           case ok(got):
-               got
+brain Ai = Ai::new(Ai::Backend::LLAMA)
+match brain.open("model.gguf"):
+    case fail(why): io::fatal(why)
+    case ok(got):
+        brain = got
 
 turns Array<Ai::Turn>
 ask Ai::Turn
@@ -65,8 +61,9 @@ A dropped `Ai` closes a llama model. `close()` is still there when you want the 
 
 | Call | Result |
 |---|---|
-| `Ai::ollama(host, port, model)` | `Ai` |
-| `Ai::llama(path)` | `Promise<Ai>` |
+| `Ai::new(backend)` | `Ai` |
+| `mind.open(host, port, model)` | `Status` |
+| `mind.open(path)` | `Promise<Ai>` |
 | `mind.ask(text)` | `Promise<String>` |
 | `mind.chat(turns)` | `Promise<String>` |
 | `mind.ready()` | `bool` |

@@ -1,10 +1,13 @@
 // uranest/ai — chat interface for ura.
 //
 //     use "@/ai"
-//     mind Ai = Ai::ollama("127.0.0.1", 11434, "q:latest")
+//     mind Ai = Ai::new(Ai::Backend::OLLAMA)
+//     match mind.open("127.0.0.1", 11434, "q:latest"):
+//         case fail(why): io::fatal(why)
+//         case ok():
 //     match mind.ask("hello"):
 //         case ok(text): io::out(text.chars())
-//         case fail(e): io::err(e.chars())
+//         case fail(why): io::fatal(why)
 
 use "@/core"
 use "@/http"
@@ -12,6 +15,10 @@ use "@/json"
 use "@/llama"
 
 mod Ai:
+    enum Backend:
+        OLLAMA
+        LLAMA
+
     use "./turn"
 
 use "./client"

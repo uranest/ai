@@ -17,7 +17,9 @@ struct Ai:
     fn ready() bool:
         if self.kind == "llama":
             return self.mind.ready()
-        return self.kind == "ollama"
+        if self.kind == "ollama":
+            return self.model.size > 0
+        return False
 
     fn close() Status:
         if self.kind == "llama":

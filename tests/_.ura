@@ -15,7 +15,8 @@ got Ai::Turn = Ai::Turn::fromJson(doc)
 test::same("turn-role", got.role, "user")
 test::same("turn-content", got.content, "hello")
 
-mind Ai = Ai::ollama("127.0.0.1", 11434, "q:latest")
+mind Ai = Ai::new(Ai::Backend::OLLAMA)
+test::status("ollama-open", mind.open("127.0.0.1", 11434, "q:latest"))
 test::check("ollama-ready", mind.ready())
 
 match mind.ask("Say hello in one short sentence."):
@@ -28,10 +29,11 @@ match mind.ask("Say hello in one short sentence."):
 
 test::status("ollama-close", mind.close())
 
-brain Ai = match Ai::llama("/tmp/ura-models/model.gguf"):
-           case fail(_):   return skipLlama()
-           case pending(): return test::bail("llama-open", "pending")
-           case ok(got):   got
+brain Ai = Ai::new(Ai::Backend::LLAMA)
+brain = match brain.open("/tmp/ura-models/model.gguf"):
+        case fail(_):   return skipLlama()
+        case pending(): return test::bail("llama-open", "pending")
+        case ok(got):   got
 
 test::check("llama-ready", brain.ready())
 match brain.ask("Say hello in one short sentence."):

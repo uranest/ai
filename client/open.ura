@@ -1,20 +1,27 @@
-pub fn ollama(host String, port i32, model String) Ai:
+pub fn new(kind Ai::Backend) Ai:
     mind Ai
-    mind.kind = "ollama"
-    mind.host = host
-    mind.port = port
-    mind.model = model
+    if kind == Ai::Backend::LLAMA:
+        mind.kind = "llama"
+    else:
+        mind.kind = "ollama"
     mind.tokens = 160
     return mind
 
-pub fn llama(path String) Promise<Ai>:
+fn open(host String, port i32, model String) Status:
+    if self.kind != "ollama":
+        return Status::fail("ai: ollama open needs the ollama backend\n")
+    self.host = host
+    self.port = port
+    self.model = model
+    return Status::ok()
+
+fn open(path String) Promise<Ai>:
+    if self.kind != "llama":
+        return Promise::fail("ai: llama open needs the llama backend\n")
     brain Llama = match Llama::open(path):
                   case fail(e):   return Promise::fail(e)
                   case pending(): return Promise::fail("ai: llama pending\n")
                   case ok(got):   got
-    mind Ai
-    mind.kind = "llama"
-    mind.path = path
-    mind.tokens = 160
-    mind.mind = brain
-    return Promise::ok(mind)
+    self.path = path
+    self.mind = brain
+    return Promise::ok(self)
