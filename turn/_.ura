@@ -2,6 +2,12 @@ struct Turn:
     role String
     content String
 
+    pub fn new(role String, content String) Turn:
+        return {
+            role: role,
+            content: content
+        }
+
     fn json() Json:
         node Json = Json::object()
         node.put("role", Json::text(self.role))
@@ -12,8 +18,5 @@ struct Turn:
         return node
 
     pub fn fromJson(doc Json) Turn:
-        return {
-            role: doc.field("role").asText(),
-            content: doc.field("content").asText()
-        }
+        return Turn::new(doc.field("role").asText(), doc.field("content").asText())
 

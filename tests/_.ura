@@ -7,9 +7,7 @@ fn skipLlama() i32:
     test::skip("llama", "no model at /tmp/ura-models/model.gguf")
     return test::finish()
 
-turn Ai::Turn
-turn.role = "user"
-turn.content = "hello"
+turn Ai::Turn = Ai::Turn::new("user", "hello")
 doc Json = turn.json()
 got Ai::Turn = Ai::Turn::fromJson(doc)
 test::same("turn-role", got.role, "user")

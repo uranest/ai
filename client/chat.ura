@@ -7,8 +7,5 @@ fn chat(turns Array<Ai::Turn>) Promise<String>:
 
 fn ask(text String) Promise<String>:
     turns Array<Ai::Turn>
-    turn Ai::Turn
-    turn.role = "user"
-    turn.content = text
-    turns.push(turn)
+    turns.push(Ai::Turn::new("user", text))
     return self.chat(turns)

@@ -45,10 +45,7 @@ match brain.open("model.gguf"):
         brain = got
 
 turns Array<Ai::Turn>
-ask Ai::Turn
-ask.role = "user"
-ask.content = "Say hello."
-turns.push(ask)
+turns.push(Ai::Turn::new("user", "Say hello."))
 
 match brain.chat(turns):
     case ok(text):
@@ -68,7 +65,7 @@ A dropped `Ai` closes a llama model. `close()` is still there when you want the 
 | `mind.chat(turns)` | `Promise<String>` |
 | `mind.ready()` | `bool` |
 | `mind.close()` | `Status` |
-| `Ai::Turn` | `role`, `content` |
+| `Ai::Turn::new(role, content)` | `Ai::Turn` |
 
 `mind.system` is the system prompt. `mind.tokens` caps llama.cpp replies.
 
